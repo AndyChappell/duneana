@@ -60,6 +60,8 @@ private:
   TTree *fTree;
 
   unsigned int fEventID;
+  unsigned int fRunID;
+  unsigned int fSubRunID;
   unsigned int Nstep;
   unsigned int Nmctruth;
   unsigned int Nhits;
@@ -146,6 +148,8 @@ void dune::GenRecoValidator::analyze(art::Event const& e)
 
   // Set the event ID
   fEventID = e.id().event();
+  fRunID = e.id().run();
+  fSubRunID = e.id().subRun();
 
   // Set all counters to 0 for the current event
   Nstep = 0;
@@ -375,6 +379,8 @@ void dune::GenRecoValidator::beginJob()
   
   // Add branches to TTree
   fTree->Branch("eventID",      &fEventID);
+  fTree->Branch("runID",        &fRunID);
+  fTree->Branch("subrunID",     &fSubRunID);
   fTree->Branch("nstep",        &Nstep);
   fTree->Branch("e_dep",         &edep);
   fTree->Branch("num_photons",   &num_photons);
